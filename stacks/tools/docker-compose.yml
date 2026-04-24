@@ -1,0 +1,17 @@
+# stacks/tools/docker-compose.yml
+version: "3.9"
+
+services:
+  it-tools:
+    image: corentinth/it-tools:latest
+    ports:
+      - "8082:80"
+    restart: unless-stopped
+
+  glances:
+    image: nicolargo/glances:latest
+    pid: host
+    ports:
+      - "61208:61208"
+    command: glances -w
+    restart: unless-stopped

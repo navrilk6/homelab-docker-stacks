@@ -1,0 +1,25 @@
+# stacks/core/docker-compose.yml
+version: "3.9"
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel run
+    volumes:
+      - ../../volumes/cloudflared:/etc/cloudflared
+    restart: unless-stopped
+
+  pihole:
+    image: pihole/pihole:latest
+    network_mode: "host"
+    environment:
+      TZ: Asia/Jakarta
+      WEBPASSWORD: ${PIHOLE_PASSWORD}
+    volumes:
+      - ../../volumes/pihole/etc-pihole:/etc/pihole
+      - ../../volumes/pihole/etc-dnsmasq.d:/etc/dnsmasq.d
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8081:80"
+    restart: unless-stopped

@@ -1,0 +1,43 @@
+# stacks/media/docker-compose.yml
+version: "3.9"
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    volumes:
+      - ../../volumes/jellyfin/config:/config
+      - ../../volumes/jellyfin/cache:/cache
+      - /mnt/data/media:/media
+    ports:
+      - "8096:8096"
+    restart: unless-stopped
+
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:release
+    env_file:
+      - ../../.env
+    volumes:
+      - ../../volumes/immich/upload:/usr/src/app/upload
+    depends_on:
+      - immich-db
+      - redis
+    restart: unless-stopped
+
+  immich-ml:
+    image: ghcr.io/immich-app/immich-machine-learning:release
+    volumes:
+      - ../../volumes/immich/model-cache:/cache
+    restart: unless-stopped
+
+  immich-db:
+    image: postgres:15
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: immich
+    volumes:
+      - ../../volumes/immich/db:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+# stacks/dashboard/docker-compose.yml
+version: "3.9"
+
+services:
+  dashy:
+    image: lissy93/dashy:latest
+    volumes:
+      - ../../volumes/dashy:/app/public
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+.DS_Store
+
+# Environment files
+.env
+*.env
+
+# Editor/OS files
+.vscode/
+*.swp
+
+# Docker/runtime artifacts
+**/*.log
+volumes/**
+!volumes/.gitkeep
